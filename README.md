@@ -1,6 +1,6 @@
 # Brazilian Lyrics Genre Classification
 
-Sistema experimental para classificar generos musicais brasileiros usando apenas letras de musicas em portugues. O projeto segue o briefing do TCC em `prompt_codex_sistema_classificacao.md`.
+Sistema experimental para classificar generos musicais brasileiros usando apenas letras de musicas em portugues.
 
 ## Escopo
 
