@@ -62,6 +62,46 @@ python -m src.data
 
 O script remove nulos, letras muito curtas, duplicatas exatas e, por padrao, os generos `axe`, `funk carioca`, `pagode` e `trilha sonora` caso aparecam.
 
+## Dataset Kaggle/Vagalume
+
+A branch experimental usa o dataset [Song lyrics from 79 musical genres](https://www.kaggle.com/datasets/neisse/scrapped-lyrics-from-6-genres). Os arquivos originais devem ficar em:
+
+```text
+data/external/kaggle_vagalume/artists-data.csv
+data/external/kaggle_vagalume/lyrics-data.csv
+```
+
+Preparar as letras em portugues, remover duplicatas e gerar uma divisao por artista:
+
+```bash
+python -m src.prepare_kaggle_vagalume
+```
+
+Saidas locais:
+
+```text
+data/processed/kaggle_vagalume_pt_completo.csv
+data/processed/kaggle_vagalume_pt_balanceado.csv
+data/processed/kaggle_vagalume_split_manifest.csv
+results/analysis/kaggle_vagalume_preparation_report.json
+```
+
+O dataset balanceado possui as colunas `lyrics`, `genre`, `split` e `group_id`. Somente `lyrics` e usada como entrada do modelo. `split` e `group_id` controlam a separacao por artista e evitam que letras do mesmo artista aparecam em treino e teste.
+
+Gerar uma versao limitada a 1.480 letras por genero:
+
+```bash
+python -m src.prepare_kaggle_vagalume --max-per-genre 1480 --balanced-output data/processed/kaggle_vagalume_pt_balanceado_1480.csv --report-output results/analysis/kaggle_vagalume_preparation_report_1480.json
+```
+
+Treinar o baseline com a divisao predefinida:
+
+```bash
+python -m src.train_baseline --data data/processed/kaggle_vagalume_pt_balanceado.csv --classifier logreg --experiment-name kaggle_vagalume_pt_2440_cv5 --folds 5
+```
+
+Os CSVs brutos, processados e os modelos permanecem fora do Git. O repositorio guarda apenas os scripts e a documentacao necessarios para reproduzir o processamento.
+
 ## Treinar Baseline TF-IDF
 
 Treinamento rapido, sem validacao cruzada:
@@ -157,8 +197,22 @@ Saidas:
 
 ## Predizer Genero de Nova Letra
 
+Ative primeiro o ambiente virtual no PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Sem informar `--model`, o programa usa a recomendacao final quando disponivel ou o melhor baseline encontrado localmente:
+
 ```bash
 python -m src.predict --text "texto da letra aqui"
+```
+
+A saida padrao exibe apenas o nome curto do modelo. Para mostrar o caminho completo e detalhes de resolucao:
+
+```bash
+python -m src.predict --verbose --text "texto da letra aqui"
 ```
 
 Usar o modelo principal recomendado pela comparacao final:
