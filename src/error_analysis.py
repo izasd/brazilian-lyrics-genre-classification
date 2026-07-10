@@ -17,17 +17,34 @@ from .config import (
 from .io_utils import read_json, require_package, safe_slug, write_json
 
 
+FALLBACK_MODEL_NAMES = (
+    "baseline_tfidf_logreg_word_1_2_final",
+    "baseline_tfidf_logreg_word_1_2_cv5",
+    "baseline_tfidf_logreg_word_1_2",
+    "baseline_tfidf_logreg",
+)
+
+
 def resolve_model_path(model: str) -> Path:
     path = Path(model)
     if path.exists():
         return path
     if model == "best":
         recommendation_path = ANALYSIS_DIR / "recomendacao_modelo_final.json"
-        if not recommendation_path.exists():
-            raise SystemExit(
-                "Recomendacao final nao encontrada. Execute `python -m src.final_comparison`."
-            )
-        model = read_json(recommendation_path)["recommended_primary_model"]
+        candidates: list[str] = []
+        if recommendation_path.exists():
+            recommended = read_json(recommendation_path).get("recommended_primary_model")
+            if recommended:
+                candidates.append(str(recommended))
+        candidates.extend(name for name in FALLBACK_MODEL_NAMES if name not in candidates)
+        for candidate_name in candidates:
+            candidate = MODELS_DIR / f"{candidate_name}.joblib"
+            if candidate.exists():
+                return candidate
+        raise SystemExit(
+            "Nenhum baseline foi encontrado em models/. "
+            "Treine um modelo antes de executar a analise."
+        )
     if not model.endswith(".joblib"):
         model = f"{model}.joblib"
     path = MODELS_DIR / model

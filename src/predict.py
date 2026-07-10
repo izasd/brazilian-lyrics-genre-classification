@@ -9,6 +9,14 @@ from .neural_models import build_torch_model, encode_text
 from .preprocessing import clean_lyrics
 
 
+FALLBACK_MODEL_NAMES = (
+    "baseline_tfidf_logreg_word_1_2_final",
+    "baseline_tfidf_logreg_word_1_2_cv5",
+    "baseline_tfidf_logreg_word_1_2",
+    "baseline_tfidf_logreg",
+)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Prediz genero para uma nova letra.")
     parser.add_argument(
@@ -18,43 +26,70 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--text", help="Texto da letra.")
     parser.add_argument("--file", type=Path, help="Arquivo com a letra.")
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Mostra caminho completo do modelo e detalhes de resolucao.",
+    )
     return parser.parse_args()
 
 
-def resolve_model_path(model: str) -> Path:
+def find_model_artifact(model: str) -> Path | None:
     path = Path(model)
     if path.exists():
         return path
-    if model == "best":
-        recommendation_path = ANALYSIS_DIR / "recomendacao_modelo_final.json"
-        if recommendation_path.exists():
-            recommended = read_json(recommendation_path)["recommended_primary_model"]
-            directory = MODELS_DIR / recommended
-            if directory.is_dir():
-                return directory
-            for extension in (".joblib", ".pt"):
-                candidate = MODELS_DIR / f"{recommended}{extension}"
-                if candidate.exists():
-                    return candidate
-        raise SystemExit(
-            "Recomendacao final nao encontrada. Execute `python -m src.final_comparison`."
-        )
-    if Path(model).suffix:
+    if path.suffix:
         candidate = MODELS_DIR / model
         if candidate.exists():
             return candidate
-    else:
-        candidate = MODELS_DIR / model
-        if candidate.is_dir():
+        return None
+
+    candidate = MODELS_DIR / model
+    if candidate.is_dir():
+        return candidate
+    for extension in (".joblib", ".pt"):
+        candidate = MODELS_DIR / f"{model}{extension}"
+        if candidate.exists():
             return candidate
-        for extension in (".joblib", ".pt"):
-            candidate = MODELS_DIR / f"{model}{extension}"
-            if candidate.exists():
-                return candidate
-    raise SystemExit(f"Modelo nao encontrado: {model}")
+    return None
 
 
-def predict_pytorch(model_path: Path, text: str) -> None:
+def resolve_model_path(model: str, *, verbose: bool = False) -> Path:
+    if model != "best":
+        path = find_model_artifact(model)
+        if path:
+            return path
+        raise SystemExit(f"Modelo nao encontrado: {model}")
+
+    recommendation_path = ANALYSIS_DIR / "recomendacao_modelo_final.json"
+    candidates: list[str] = []
+    if recommendation_path.exists():
+        recommended = read_json(recommendation_path).get("recommended_primary_model")
+        if recommended:
+            candidates.append(str(recommended))
+    candidates.extend(name for name in FALLBACK_MODEL_NAMES if name not in candidates)
+
+    for candidate_name in candidates:
+        path = find_model_artifact(candidate_name)
+        if path:
+            if verbose and (not recommendation_path.exists() or candidate_name != candidates[0]):
+                print(
+                    "Aviso: recomendacao final indisponivel; "
+                    f"usando o modelo local {path.stem}."
+                )
+            return path
+
+    raise SystemExit(
+        "Nenhum modelo compativel foi encontrado em models/. "
+        "Treine o baseline com `python -m src.train_baseline --no-cv`."
+    )
+
+
+def display_model(model_path: Path, *, verbose: bool) -> None:
+    print(f"Modelo: {model_path if verbose else model_path.stem}")
+
+
+def predict_pytorch(model_path: Path, text: str, *, verbose: bool) -> None:
     torch = require_package("torch")
     checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
     vocabulary_path = MODELS_DIR / f"{model_path.stem}_vocabulary.json"
@@ -81,7 +116,7 @@ def predict_pytorch(model_path: Path, text: str) -> None:
         probabilities = torch.softmax(model(inputs), dim=1)[0].tolist()
     predicted_id = max(range(len(probabilities)), key=probabilities.__getitem__)
 
-    print(f"Modelo: {model_path}")
+    display_model(model_path, verbose=verbose)
     print(f"Genero previsto: {labels[predicted_id]}")
     print("Probabilidades:")
     for label, probability in sorted(
@@ -92,7 +127,7 @@ def predict_pytorch(model_path: Path, text: str) -> None:
         print(f"  {label}: {probability:.4f}")
 
 
-def predict_transformer(model_path: Path, text: str) -> None:
+def predict_transformer(model_path: Path, text: str, *, verbose: bool) -> None:
     torch = require_package("torch")
     transformers = require_package("transformers")
     config_path = model_path / "training_config.json"
@@ -114,7 +149,7 @@ def predict_transformer(model_path: Path, text: str) -> None:
         probabilities = torch.softmax(model(**encoded).logits, dim=1)[0].tolist()
     predicted_id = max(range(len(probabilities)), key=probabilities.__getitem__)
 
-    print(f"Modelo: {model_path}")
+    display_model(model_path, verbose=verbose)
     print(f"Genero previsto: {labels[predicted_id]}")
     print("Probabilidades:")
     for label, probability in sorted(
@@ -131,18 +166,18 @@ def main() -> None:
         raise SystemExit("Informe --text ou --file.")
     text = args.text if args.text else args.file.read_text(encoding="utf-8")
     text = clean_lyrics(text, lowercase=False)
-    model_path = resolve_model_path(args.model)
+    model_path = resolve_model_path(args.model, verbose=args.verbose)
     if model_path.is_dir():
-        predict_transformer(model_path, text)
+        predict_transformer(model_path, text, verbose=args.verbose)
         return
     if model_path.suffix == ".pt":
-        predict_pytorch(model_path, text)
+        predict_pytorch(model_path, text, verbose=args.verbose)
         return
 
     joblib = require_package("joblib")
     model = joblib.load(model_path)
     predicted = model.predict([text])[0]
-    print(f"Modelo: {model_path}")
+    display_model(model_path, verbose=args.verbose)
     print(f"Genero previsto: {predicted}")
     if hasattr(model, "predict_proba"):
         probabilities = model.predict_proba([text])[0]
