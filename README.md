@@ -62,6 +62,30 @@ python -m src.data
 
 O script remove nulos, letras muito curtas, duplicatas exatas e, por padrao, os generos `axe`, `funk carioca`, `pagode` e `trilha sonora` caso aparecam.
 
+## Executar Pipeline Final
+
+Para reconstruir a entrega operacional leve apos clonar o repositorio:
+
+```bash
+python -m src.run_final_pipeline
+```
+
+Esse comando:
+
+- processa a base bruta;
+- treina o TF-IDF principal;
+- treina o TF-IDF combinado de comparacao;
+- salva a recomendacao usada por `--model best`;
+- gera a analise de erros do modelo principal;
+- executa uma predicao de fumaca.
+
+Saidas principais:
+
+- `models/baseline_tfidf_logreg_word_1_2_final.joblib`
+- `results/analysis/recomendacao_modelo_final.json`
+- `results/metrics/comparacao_final_classicos.csv`
+- `results/analysis/relatorio_erros_baseline_tfidf_logreg_word_1_2_final.json`
+
 ## Treinar Baseline TF-IDF
 
 Treinamento rapido, sem validacao cruzada:

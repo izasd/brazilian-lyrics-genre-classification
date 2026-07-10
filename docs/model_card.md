@@ -111,9 +111,7 @@ results/analysis/relatorio_erros_baseline_tfidf_logreg_word_1_2_final.json
 Gerar os dados processados e o modelo final:
 
 ```bash
-python -m src.data
-python -m src.train_baseline --classifier logreg --experiment-name word_1_2_final --ngram-min 1 --ngram-max 2 --no-cv
-python -m src.final_comparison
+python -m src.run_final_pipeline
 ```
 
 Predizer:
