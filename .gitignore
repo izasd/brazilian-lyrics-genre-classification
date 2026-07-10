@@ -4,6 +4,7 @@ __pycache__/
 models/
 results/
 data/processed/
+data/external/
 codex.md
 /treino_avaliacao*.csv
 data/raw/*backup*.csv
