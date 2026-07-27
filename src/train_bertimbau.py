@@ -49,6 +49,23 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--classifier-batch-size", type=int, default=256)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    parser.add_argument(
+        "--mixed-precision",
+        choices=["none", "fp16"],
+        default="none",
+        help="Usa autocast e GradScaler em CUDA para reduzir o consumo de VRAM.",
+    )
+    parser.add_argument(
+        "--gradient-checkpointing",
+        action="store_true",
+        help="Recalcula ativacoes no backward para reduzir o consumo de VRAM.",
+    )
+    parser.add_argument(
+        "--log-every-steps",
+        type=int,
+        default=500,
+        help="Intervalo de lotes entre mensagens de progresso; use 0 para desativar.",
+    )
     parser.add_argument("--test-size", type=float, default=DEFAULT_TEST_SIZE)
     parser.add_argument("--random-state", type=int, default=DEFAULT_RANDOM_STATE)
     parser.add_argument("--max-train-samples", type=int)
@@ -139,7 +156,21 @@ def configure_trainable_layers(model, trainable_encoder_layers: int) -> dict[str
     }
 
 
-def evaluate_transformer(model, data_loader, device, id_to_label):
+def resolve_fp16(mixed_precision: str, device_type: str) -> bool:
+    if mixed_precision == "fp16" and device_type != "cuda":
+        raise SystemExit("--mixed-precision fp16 exige um dispositivo CUDA.")
+    return mixed_precision == "fp16"
+
+
+def autocast_context(torch, device, use_fp16: bool):
+    return torch.autocast(
+        device_type=device.type,
+        dtype=torch.float16,
+        enabled=use_fp16,
+    )
+
+
+def evaluate_transformer(model, data_loader, device, id_to_label, *, use_fp16: bool):
     torch = require_package("torch")
     model.eval()
     total_loss = 0.0
@@ -151,11 +182,12 @@ def evaluate_transformer(model, data_loader, device, id_to_label):
             input_ids = input_ids.to(device)
             attention_mask = attention_mask.to(device)
             labels = labels.to(device)
-            outputs = model(
-                input_ids=input_ids,
-                attention_mask=attention_mask,
-                labels=labels,
-            )
+            with autocast_context(torch, device, use_fp16):
+                outputs = model(
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    labels=labels,
+                )
             total_loss += float(outputs.loss.item()) * len(labels)
             prediction_ids.extend(outputs.logits.argmax(dim=1).cpu().tolist())
             target_ids.extend(labels.cpu().tolist())
@@ -167,7 +199,7 @@ def evaluate_transformer(model, data_loader, device, id_to_label):
     return metrics, y_true, y_pred
 
 
-def extract_frozen_features(model, data_loader, device):
+def extract_frozen_features(model, data_loader, device, *, use_fp16: bool):
     torch = require_package("torch")
     model.base_model.eval()
     features = []
@@ -175,15 +207,16 @@ def extract_frozen_features(model, data_loader, device):
 
     with torch.no_grad():
         for input_ids, attention_mask, labels in data_loader:
-            outputs = model.base_model(
-                input_ids=input_ids.to(device),
-                attention_mask=attention_mask.to(device),
-                return_dict=True,
-            )
+            with autocast_context(torch, device, use_fp16):
+                outputs = model.base_model(
+                    input_ids=input_ids.to(device),
+                    attention_mask=attention_mask.to(device),
+                    return_dict=True,
+                )
             pooled = outputs.pooler_output
             if pooled is None:
                 pooled = outputs.last_hidden_state[:, 0]
-            features.append(pooled.cpu())
+            features.append(pooled.float().cpu())
             targets.append(labels)
 
     return torch.cat(features), torch.cat(targets)
@@ -210,7 +243,9 @@ def make_feature_loader(
     )
 
 
-def evaluate_frozen_classifier(model, data_loader, device, id_to_label):
+def evaluate_frozen_classifier(
+    model, data_loader, device, id_to_label, *, use_fp16: bool
+):
     torch = require_package("torch")
     model.classifier.eval()
     total_loss = 0.0
@@ -221,8 +256,9 @@ def evaluate_frozen_classifier(model, data_loader, device, id_to_label):
         for features, labels in data_loader:
             features = features.to(device)
             labels = labels.to(device)
-            logits = model.classifier(features)
-            loss = torch.nn.functional.cross_entropy(logits, labels)
+            with autocast_context(torch, device, use_fp16):
+                logits = model.classifier(features)
+                loss = torch.nn.functional.cross_entropy(logits, labels)
             total_loss += float(loss.item()) * len(labels)
             prediction_ids.extend(logits.argmax(dim=1).cpu().tolist())
             target_ids.extend(labels.cpu().tolist())
@@ -245,9 +281,15 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--gradient-accumulation-steps precisa ser maior que zero.")
     if args.batch_size < 1:
         raise SystemExit("--batch-size precisa ser maior que zero.")
+    if args.log_every_steps < 0:
+        raise SystemExit("--log-every-steps nao pode ser negativo.")
     if args.cache_frozen_features and args.trainable_encoder_layers != 0:
         raise SystemExit(
             "--cache-frozen-features exige --trainable-encoder-layers 0."
+        )
+    if args.cache_frozen_features and args.gradient_checkpointing:
+        raise SystemExit(
+            "--gradient-checkpointing nao e necessario com --cache-frozen-features."
         )
 
     ensure_project_dirs()
@@ -257,6 +299,7 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
         torch.cuda.manual_seed_all(args.random_state)
 
     device = resolve_device(args.device)
+    use_fp16 = resolve_fp16(args.mixed_precision, device.type)
     df = load_dataframe(args.data)
     labels = sorted(df["genre"].unique())
     label_to_id = {label: index for index, label in enumerate(labels)}
@@ -298,6 +341,15 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
         label2id=label_to_id,
     )
     parameter_counts = configure_trainable_layers(model, args.trainable_encoder_layers)
+    if args.gradient_checkpointing:
+        model.gradient_checkpointing_enable()
+        if hasattr(model, "enable_input_require_grads"):
+            model.enable_input_require_grads()
+        if hasattr(model.config, "use_cache"):
+            model.config.use_cache = False
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats(device)
     model = model.to(device)
 
     train_loader = make_transformer_loader(
@@ -333,13 +385,13 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
     if args.cache_frozen_features:
         feature_started_at = time.perf_counter()
         train_features, train_feature_targets = extract_frozen_features(
-            model, train_loader, device
+            model, train_loader, device, use_fp16=use_fp16
         )
         valid_features, valid_feature_targets = extract_frozen_features(
-            model, valid_loader, device
+            model, valid_loader, device, use_fp16=use_fp16
         )
         test_features, test_feature_targets = extract_frozen_features(
-            model, test_loader, device
+            model, test_loader, device, use_fp16=use_fp16
         )
         feature_extraction_seconds = time.perf_counter() - feature_started_at
         train_loader = make_feature_loader(
@@ -376,6 +428,7 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
         lr=args.learning_rate,
         weight_decay=args.weight_decay,
     )
+    scaler = torch.amp.GradScaler("cuda", enabled=use_fp16)
     updates_per_epoch = max(
         1,
         (len(train_loader) + args.gradient_accumulation_steps - 1)
@@ -409,29 +462,33 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
             if args.cache_frozen_features:
                 features, batch_targets = batch
                 batch_targets = batch_targets.to(device)
-                logits = model.classifier(model.dropout(features.to(device)))
-                batch_loss = torch.nn.functional.cross_entropy(logits, batch_targets)
+                with autocast_context(torch, device, use_fp16):
+                    logits = model.classifier(model.dropout(features.to(device)))
+                    batch_loss = torch.nn.functional.cross_entropy(logits, batch_targets)
             else:
                 input_ids, attention_mask, batch_targets = batch
                 input_ids = input_ids.to(device)
                 attention_mask = attention_mask.to(device)
                 batch_targets = batch_targets.to(device)
-                outputs = model(
-                    input_ids=input_ids,
-                    attention_mask=attention_mask,
-                    labels=batch_targets,
-                )
-                logits = outputs.logits
-                batch_loss = outputs.loss
+                with autocast_context(torch, device, use_fp16):
+                    outputs = model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        labels=batch_targets,
+                    )
+                    logits = outputs.logits
+                    batch_loss = outputs.loss
             loss = batch_loss / args.gradient_accumulation_steps
-            loss.backward()
+            scaler.scale(loss).backward()
 
             should_update = (
                 step % args.gradient_accumulation_steps == 0 or step == len(train_loader)
             )
             if should_update:
+                scaler.unscale_(optimizer)
                 torch.nn.utils.clip_grad_norm_(trainable_parameters, args.gradient_clip)
-                optimizer.step()
+                scaler.step(optimizer)
+                scaler.update()
                 scheduler.step()
                 optimizer.zero_grad()
 
@@ -440,6 +497,12 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
                 (logits.argmax(dim=1) == batch_targets).sum().item()
             )
             train_examples += len(batch_targets)
+            if args.log_every_steps and step % args.log_every_steps == 0:
+                print(
+                    f"Epoca {epoch:02d}/{args.epochs} - "
+                    f"lote {step}/{len(train_loader)} - "
+                    f"loss parcial: {train_loss_total / max(1, train_examples):.4f}"
+                )
 
         if args.cache_frozen_features:
             valid_metrics, _, _ = evaluate_frozen_classifier(
@@ -447,6 +510,7 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
                 valid_loader,
                 device,
                 id_to_label,
+                use_fp16=use_fp16,
             )
         else:
             valid_metrics, _, _ = evaluate_transformer(
@@ -454,6 +518,7 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
                 valid_loader,
                 device,
                 id_to_label,
+                use_fp16=use_fp16,
             )
         row = {
             "epoch": float(epoch),
@@ -495,6 +560,7 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
             test_loader,
             device,
             id_to_label,
+            use_fp16=use_fp16,
         )
     else:
         test_metrics, y_true, y_pred = evaluate_transformer(
@@ -502,6 +568,7 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
             test_loader,
             device,
             id_to_label,
+            use_fp16=use_fp16,
         )
     test_loss = test_metrics.pop("loss")
 
@@ -527,6 +594,8 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
         "torch_version": torch.__version__,
         "base_model": args.model_name,
         "device": str(device),
+        "mixed_precision": args.mixed_precision,
+        "gradient_checkpointing": args.gradient_checkpointing,
         "train_size": len(train_texts),
         "valid_size": len(valid_texts),
         "test_size": len(test_texts),
@@ -550,6 +619,12 @@ def train_bertimbau(args: argparse.Namespace) -> dict[str, object]:
         "cached_frozen_features": args.cache_frozen_features,
         **parameter_counts,
         "training_seconds": training_seconds,
+        "peak_cuda_memory_allocated_bytes": (
+            int(torch.cuda.max_memory_allocated(device)) if device.type == "cuda" else None
+        ),
+        "peak_cuda_memory_reserved_bytes": (
+            int(torch.cuda.max_memory_reserved(device)) if device.type == "cuda" else None
+        ),
         "feature_extraction_seconds": feature_extraction_seconds,
         "best_epoch": best_epoch,
         "best_valid_f1_macro": best_f1_macro,

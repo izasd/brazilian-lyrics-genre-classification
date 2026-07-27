@@ -62,6 +62,28 @@ python -m src.data
 
 O script remove nulos, letras muito curtas, duplicatas exatas e, por padrao, os generos `axe`, `funk carioca`, `pagode` e `trilha sonora` caso aparecam.
 
+## Fluxo Final Recomendado
+
+O fluxo leve de entrega prepara a base principal, treina os dois finalistas classicos, atualiza a recomendacao, executa a analise de erros e salva uma predicao de sanidade:
+
+```bash
+python -m src.run_final_pipeline
+```
+
+Para reutilizar o CSV processado existente:
+
+```bash
+python -m src.run_final_pipeline --skip-data
+```
+
+Principais saidas locais:
+
+- `models/baseline_tfidf_logreg_word_1_2_final.joblib`;
+- `results/metrics/comparacao_final_classicos.csv`;
+- `results/analysis/recomendacao_modelo_final.json`;
+- `results/analysis/relatorio_erros_baseline_tfidf_logreg_word_1_2_final.json`;
+- `results/analysis/smoke_prediction_best.json`.
+
 ## Dataset Kaggle/Vagalume
 
 A branch experimental usa o dataset [Song lyrics from 79 musical genres](https://www.kaggle.com/datasets/neisse/scrapped-lyrics-from-6-genres). Os arquivos originais devem ficar em:
@@ -88,6 +110,8 @@ results/analysis/kaggle_vagalume_preparation_report.json
 
 O dataset balanceado possui as colunas `lyrics`, `genre`, `split` e `group_id`. Somente `lyrics` e usada como entrada do modelo. `split` e `group_id` controlam a separacao por artista e evitam que letras do mesmo artista aparecam em treino e teste.
 
+A limpeza tambem remove rodapes de contribuicao do Vagalume, como `Enviado por`, antes da deduplicacao. A versao auditada possui 84.829 letras elegiveis e gera uma amostra balanceada de 21.960 letras, com 2.440 por genero.
+
 Gerar uma versao limitada a 1.480 letras por genero:
 
 ```bash
@@ -100,7 +124,65 @@ Treinar o baseline com a divisao predefinida:
 python -m src.train_baseline --data data/processed/kaggle_vagalume_pt_balanceado.csv --classifier logreg --experiment-name kaggle_vagalume_pt_2440_cv5 --folds 5
 ```
 
-Os CSVs brutos, processados e os modelos permanecem fora do Git. O repositorio guarda apenas os scripts e a documentacao necessarios para reproduzir o processamento.
+Resultados da versao auditada:
+
+| Letras por genero | Acuracia no teste | F1 macro no teste | F1 macro CV |
+| ---: | ---: | ---: | ---: |
+| 1.480 | 0.4785 | 0.4766 | 0.5263 |
+| 2.440 | 0.5067 | 0.5048 | 0.5387 |
+
+O Kaggle/Vagalume permanece como experimento ampliado complementar. Seus rotulos de genero sao associados ao artista, e nao anotados individualmente por musica; por isso, o ganho de desempenho nao e suficiente para substituir metodologicamente a base principal do projeto.
+
+Os CSVs do Kaggle, os dados processados, os modelos e os resultados permanecem fora do Git. O repositorio guarda os scripts e a documentacao necessarios para reproduzir o processamento.
+
+## Experimento com Treino Expandido
+
+A base original do projeto vem do [dataset publicado pela UFMG](https://zenodo.org/records/12733931). Para recuperar os identificadores de artista, o arquivo `treino_avaliacao.csv` deve ficar em:
+
+```text
+data/external/ufmg/treino_avaliacao.csv
+```
+
+Preparar a UFMG com deduplicacao, remocao de conflitos e divisao por artista:
+
+```bash
+python -m src.prepare_ufmg
+```
+
+Gerar os protocolos que usam todo o treino disponivel e preservam exatamente o teste balanceado:
+
+```bash
+python -m src.prepare_expanded_protocol --full data/processed/ufmg_generos_completo.csv --balanced data/processed/ufmg_generos_balanceado_grupo.csv --output data/processed/ufmg_generos_treino_expandido.csv --report results/analysis/ufmg_expanded_report.json
+python -m src.prepare_expanded_protocol
+```
+
+Treinar e consolidar a comparacao:
+
+```bash
+python -m src.train_baseline --data data/processed/ufmg_generos_balanceado_grupo.csv --classifier logreg --experiment-name ufmg_group_balanced --no-cv
+python -m src.train_baseline --data data/processed/ufmg_generos_treino_expandido.csv --classifier logreg --experiment-name ufmg_group_expanded --no-cv
+python -m src.train_baseline --data data/processed/kaggle_vagalume_pt_balanceado.csv --classifier logreg --experiment-name kaggle_vagalume_pt_volume_balanced --no-cv
+python -m src.train_baseline --data data/processed/kaggle_vagalume_pt_treino_expandido.csv --classifier logreg --experiment-name kaggle_vagalume_pt_expanded_train --no-cv
+python -m src.compare_volume_experiments
+python -m src.investigate_kaggle_pop
+```
+
+Resultados com teste identico dentro de cada fonte:
+
+| Fonte | Treino balanceado | F1 balanceado | Treino expandido | F1 expandido | Delta |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UFMG estrita | 4.797 | 0.2777 | 24.303 | 0.2624 | -0.0153 |
+| Kaggle/Vagalume | 18.666 | 0.5048 | 72.107 | 0.5460 | +0.0412 |
+
+O ajuste posterior de `pop` comparou 13 configuracoes usando somente o split de validacao balanceado. O treino completo com peso de `pop` multiplicado por 1,5 foi avaliado uma unica vez no teste fixo:
+
+| Configuracao Kaggle/Vagalume | F1 macro | F1 de pop |
+| --- | ---: | ---: |
+| Balanceada | 0.5048 | 0.3763 |
+| Expandida | 0.5460 | 0.3443 |
+| Expandida, peso de pop 1,5 | 0.5482 | 0.3795 |
+
+Na UFMG, a auditoria encontrou 15.575 letras duplicadas com rotulos conflitantes. No Kaggle, o peso adicional recuperou `pop` sem perder o ganho global do treino expandido, embora o F1 de `romantico` tenha recuado 0.0197. O experimento demonstra que volume ajuda quando a fonte e o protocolo sao consistentes, mas nao compensa automaticamente desbalanceamento ou ruido de rotulo.
 
 ## Treinar Baseline TF-IDF
 
@@ -167,6 +249,13 @@ python -m src.error_analysis
 ```
 
 As tabelas sao salvas em `results/analysis/` e a matriz de confusao normalizada em `results/figures/`.
+
+Para analisar o experimento Kaggle/Vagalume usando seu `split` de teste predefinido:
+
+```bash
+python -m src.error_analysis --data data/processed/kaggle_vagalume_pt_balanceado.csv --model baseline_tfidf_logreg_kaggle_vagalume_pt_2440_cv5
+python -m src.lexical_analysis --data data/processed/kaggle_vagalume_pt_balanceado.csv --experiment-name kaggle_vagalume_pt_2440
+```
 
 ## Registro de Experimentos
 
@@ -273,18 +362,40 @@ Treinar BERTimbau com o encoder congelado:
 python -m src.train_bertimbau --experiment-name bertimbau_base_frozen --epochs 20 --batch-size 64 --classifier-batch-size 256 --max-len 128 --learning-rate 0.001 --trainable-encoder-layers 0 --cache-frozen-features --patience 4 --device cpu
 ```
 
+Para usar a GPU NVIDIA em um ambiente isolado no Windows:
+
+```powershell
+python -m venv .venv-bert-cuda
+.\.venv-bert-cuda\Scripts\python.exe -m pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cu126
+.\.venv-bert-cuda\Scripts\python.exe -m pip install -r requirements-transformer.txt
+```
+
+Treinar apenas a ultima camada do encoder em CUDA com precisao mista:
+
+```powershell
+.\.venv-bert-cuda\Scripts\python.exe -m src.train_bertimbau --experiment-name bertimbau_base_partial_1_cuda --epochs 5 --batch-size 32 --gradient-accumulation-steps 1 --max-len 128 --learning-rate 2e-5 --weight-decay 0.01 --warmup-ratio 0.1 --gradient-clip 1.0 --patience 2 --trainable-encoder-layers 1 --mixed-precision fp16 --device cuda --log-every-steps 50
+```
+
+| Configuracao BERTimbau | Acuracia | F1 macro | Tempo | Parametros treinaveis | Dispositivo |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Encoder congelado | 0.2301 | 0.2151 | 23,7 min | 6.921 | CPU |
+| Ultima camada ajustada | 0.2485 | 0.2117 | 42,3 min | 7.094.793 | CUDA/FP16 |
+
+O ajuste parcial foi selecionado na epoca 4, com F1 macro de validacao 0.2331. Ele elevou a acuracia de teste em 0.0184, mas reduziu o F1 macro em 0.0034; a principal perda ocorreu em `rock`. Assim, o BERTimbau congelado continua sendo o melhor neural pela metrica principal. O treinamento tambem aceita `--gradient-checkpointing` para configuracoes que precisem reduzir o uso de memoria.
+
 Predizer com BERTimbau:
 
 ```bash
 python -m src.predict --model bertimbau_base_frozen --text "texto da letra aqui"
 ```
 
-O script tambem permite liberar as ultimas camadas do encoder com `--trainable-encoder-layers N`, mas essa configuracao exige muito mais tempo e memoria.
+O script permite liberar mais camadas com `--trainable-encoder-layers N`, mas cada camada adicional aumenta o custo e deve ser tratada como um novo experimento, sem usar o teste para escolher a configuracao.
 
 Proximas etapas sugeridas:
 
-1. Considerar fine-tuning parcial do BERTimbau caso haja acesso a GPU.
-2. Avaliar combinacao com atributos de audio em trabalhos futuros.
+1. Avaliar manualmente uma amostra dos rotulos por musica do Kaggle/Vagalume.
+2. Compilar e revisar a versao final do TCC.
+3. Avaliar combinacao com atributos de audio em trabalhos futuros.
 
 ## Recomendacao Final
 
@@ -292,6 +403,22 @@ O modelo principal recomendado e o TF-IDF de palavras 1-2 com Logistic Regressio
 
 O TF-IDF combinado de palavras e caracteres obteve o maior F1 macro no teste externo, mas teve media inferior na validacao cruzada e custo maior. O BERTimbau congelado foi o melhor neural, ainda abaixo dos modelos classicos.
 
+No experimento complementar Kaggle/Vagalume, o treino balanceado chegou a F1 macro 0.5048, o treino expandido atingiu 0.5460 e o ajuste de peso de `pop` chegou a 0.5482 no mesmo teste. Esses numeros nao substituem diretamente o resultado principal porque a fonte, a rotulagem por artista e a divisao por grupos sao diferentes.
+
+## Validacao de Sanidade
+
+Antes de publicar alteracoes, execute:
+
+```bash
+python -m compileall src tests
+python -m unittest discover -s tests -v
+python -m src.run_final_pipeline --skip-data
+python -m src.predict --text "Eu canto o amor e a saudade no meu coracao"
+python -m src.error_analysis --top 5
+```
+
 ## Observacao Sobre Reprodutibilidade
 
-O baseline usa `random_state=42`, separacao estratificada treino/teste e, quando habilitada, validacao cruzada estratificada.
+O baseline da base principal usa `random_state=42`, separacao estratificada treino/teste e, quando habilitada, validacao cruzada estratificada. O Kaggle/Vagalume usa grupos de artista para impedir que o mesmo artista atravesse treino, validacao e teste.
+
+Dados processados, modelos, figuras, metricas e relatorios sao artefatos locais ignorados pelo Git. JSONs historicos podem registrar caminhos absolutos da maquina em que foram gerados; o pipeline nao depende desses caminhos para executar novamente.

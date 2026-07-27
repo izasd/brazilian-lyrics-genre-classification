@@ -41,6 +41,9 @@ def save_confusion_matrix(
 ) -> None:
     require_package("matplotlib")
     require_package("sklearn", "scikit-learn")
+    import matplotlib
+
+    matplotlib.use("Agg", force=True)
     import matplotlib.pyplot as plt
     from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 
