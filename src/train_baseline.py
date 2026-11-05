@@ -45,6 +45,7 @@ def build_pipeline(
     min_df: int,
     max_df: float,
     max_features: int,
+    random_state: int = DEFAULT_RANDOM_STATE,
 ):
     require_package("sklearn", "scikit-learn")
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -93,10 +94,10 @@ def build_pipeline(
         model = LogisticRegression(
             max_iter=1000,
             class_weight="balanced",
-            random_state=DEFAULT_RANDOM_STATE,
+            random_state=random_state,
         )
     elif classifier == "linearsvc":
-        model = LinearSVC(class_weight="balanced", random_state=DEFAULT_RANDOM_STATE)
+        model = LinearSVC(class_weight="balanced", random_state=random_state)
     elif classifier == "nb":
         model = MultinomialNB()
     else:

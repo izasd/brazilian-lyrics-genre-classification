@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "model_id": "bertimbau_full",
+  "name": "ufmg_bertimbau_full_artist_cv5_ensemble_v1",
+  "display_name": "Ensemble UFMG BERTimbau completo",
+  "family": "transformer",
+  "artifact_type": "transformer_probability_ensemble",
+  "output_kind": "probability",
+  "ensemble_method": "soft_voting",
+  "recommended": false,
+  "description": "BERTimbau com fine-tuning completo, ate 128 subtokens iniciais e media das probabilidades dos cinco folds.",
+  "input_column": "lyrics",
+  "target_column": "genre",
+  "control_columns_not_used_as_features": [
+    "lyric_id",
+    "group_id",
+    "split",
+    "artist_fold",
+    "song_fold"
+  ],
+  "selection_basis": "Configuracao Transformer selecionada nos mesmos cinco folds agrupados por artista.",
+  "test_used_for_selection": false,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "labels": [
+    "forr\u00f3",
+    "gospel/religioso",
+    "mpb",
+    "pop",
+    "rap",
+    "rock",
+    "rom\u00e2ntico",
+    "samba",
+    "sertanejo"
+  ],
+  "fold_artifact_pattern": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/bertimbau_full_finetuning/fold_{fold}/trainable_state.pt",
+  "shared_artifacts": {
+    "labels": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/labels.json",
+    "tokenizer": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/tokenizer/tokenizer.json",
+    "tokenizer_config": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/tokenizer/tokenizer_config.json",
+    "base_config": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/base_config/config.json"
+  },
+  "configuration_name": "bertimbau_full_finetuning",
+  "model_name": "neuralmind/bert-base-portuguese-cased",
+  "model_revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+  "benchmark_sha256": "e8768e031d94a1e36c00205d2c35e8a32c3b8d88d31892684a593784d30f868e",
+  "benchmark_manifest_sha256": "c553b978653ad1adee021f72c8d28fffbcf0291fc07436ecf06a0399ea4d74be",
+  "max_len": 128,
+  "batch_size": 4,
+  "metrics": {
+    "development_f1_macro_mean": 0.2336,
+    "development_f1_macro_std": 0.0141,
+    "frozen_test_f1_macro": 0.24,
+    "frozen_test_accuracy": 0.3248
+  },
+  "source_evaluation_manifest": "docs/manifests/ufmg_final_evaluation_v1.json",
+  "source_output_manifest": "docs/manifests/ufmg_final_test_outputs_v1.json"
+}

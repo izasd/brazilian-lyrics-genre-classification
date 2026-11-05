@@ -14,6 +14,9 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 ANALYSIS_DIR = RESULTS_DIR / "analysis"
 FIGURES_DIR = RESULTS_DIR / "figures"
 METRICS_DIR = RESULTS_DIR / "metrics"
+PREDICTIONS_DIR = RESULTS_DIR / "predictions"
+DOCS_DIR = PROJECT_ROOT / "docs"
+MANIFESTS_DIR = DOCS_DIR / "manifests"
 
 DEFAULT_RAW_DATA = RAW_DATA_DIR / "letras_generos_balanceado_sem_funk.csv"
 DEFAULT_PROCESSED_DATA = PROCESSED_DATA_DIR / "letras_processadas_balanceado_sem_funk.csv"
@@ -35,6 +38,9 @@ UFMG_EXPANDED_DATA = PROCESSED_DATA_DIR / "ufmg_generos_treino_expandido.csv"
 UFMG_SPLIT_MANIFEST = PROCESSED_DATA_DIR / "ufmg_split_manifest.csv"
 UFMG_PREPARATION_REPORT = ANALYSIS_DIR / "ufmg_preparation_report.json"
 UFMG_EXPANDED_REPORT = ANALYSIS_DIR / "ufmg_expanded_report.json"
+UFMG_BENCHMARK_DATA = PROCESSED_DATA_DIR / "ufmg_benchmark_cv5.csv"
+UFMG_BENCHMARK_MANIFEST = MANIFESTS_DIR / "ufmg_benchmark_cv5.csv"
+UFMG_BENCHMARK_REPORT = ANALYSIS_DIR / "ufmg_benchmark_cv5_report.json"
 DEFAULT_RANDOM_STATE = 42
 DEFAULT_TEST_SIZE = 0.2
 
@@ -48,5 +54,7 @@ def ensure_project_dirs() -> None:
         ANALYSIS_DIR,
         FIGURES_DIR,
         METRICS_DIR,
+        PREDICTIONS_DIR,
+        MANIFESTS_DIR,
     ]:
         path.mkdir(parents=True, exist_ok=True)

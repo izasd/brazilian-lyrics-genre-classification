@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "model_id": "bilstm_glove",
+  "name": "ufmg_bilstm_glove_artist_cv5_ensemble_v1",
+  "display_name": "Ensemble UFMG BiLSTM + GloVe",
+  "family": "torch_text",
+  "artifact_type": "torch_text_probability_ensemble",
+  "output_kind": "probability",
+  "ensemble_method": "soft_voting",
+  "recommended": false,
+  "description": "BiLSTM textual com embeddings GloVe NILC ajustados no treinamento e media das probabilidades dos cinco folds.",
+  "input_column": "lyrics",
+  "target_column": "genre",
+  "control_columns_not_used_as_features": [
+    "lyric_id",
+    "group_id",
+    "split",
+    "artist_fold",
+    "song_fold"
+  ],
+  "selection_basis": "Configuracao avaliada nos mesmos cinco folds agrupados por artista.",
+  "test_used_for_selection": false,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "labels": [
+    "forr\u00f3",
+    "gospel/religioso",
+    "mpb",
+    "pop",
+    "rap",
+    "rock",
+    "rom\u00e2ntico",
+    "samba",
+    "sertanejo"
+  ],
+  "fold_artifact_pattern": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_{fold}/model.pt",
+  "fold_vocabulary_pattern": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_{fold}/vocabulary.json",
+  "fold_labels_pattern": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_{fold}/labels.json",
+  "batch_size": 128,
+  "metrics": {
+    "development_f1_macro_mean": 0.1898,
+    "development_f1_macro_std": 0.0203,
+    "frozen_test_f1_macro": 0.2274,
+    "frozen_test_accuracy": 0.2448
+  },
+  "source_evaluation_manifest": "docs/manifests/ufmg_final_evaluation_v1.json",
+  "source_output_manifest": "docs/manifests/ufmg_final_test_outputs_v1.json"
+}

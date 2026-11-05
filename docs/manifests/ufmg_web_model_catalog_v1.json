@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "ufmg_web_model_catalog_v1",
+  "default_model_id": "logreg_tfidf",
+  "models": [
+    {
+      "model_id": "logreg_tfidf",
+      "manifest": "docs/manifests/ufmg_logreg_ensemble_v1.json"
+    },
+    {
+      "model_id": "svm_linear_tfidf",
+      "manifest": "docs/manifests/ufmg_svm_ensemble_v1.json"
+    },
+    {
+      "model_id": "cnn",
+      "manifest": "docs/manifests/ufmg_cnn_ensemble_v1.json"
+    },
+    {
+      "model_id": "bilstm_random",
+      "manifest": "docs/manifests/ufmg_bilstm_random_ensemble_v1.json"
+    },
+    {
+      "model_id": "bilstm_glove",
+      "manifest": "docs/manifests/ufmg_bilstm_glove_ensemble_v1.json"
+    },
+    {
+      "model_id": "bertimbau_full",
+      "manifest": "docs/manifests/ufmg_bertimbau_full_ensemble_v1.json"
+    }
+  ]
+}
