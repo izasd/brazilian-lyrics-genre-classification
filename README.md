@@ -1,6 +1,6 @@
 # Brazilian Lyrics Genre Classification
 
-Sistema experimental para classificar generos musicais brasileiros usando apenas letras de musicas em portugues. O projeto segue o briefing do TCC em `prompt_codex_sistema_classificacao.md`.
+Sistema experimental para classificar generos musicais brasileiros usando apenas letras de musicas em portugues.
 
 ## Escopo
 
@@ -341,9 +341,10 @@ Saidas:
 ## Predizer Genero de Nova Letra
 
 Para a plataforma web, os modelos selecionaveis ficam descritos em
-`docs/manifests/ufmg_web_model_catalog_v1.json`. O catalogo inicial contem o ensemble recomendado
-de Regressao Logistica e o ensemble de SVM linear. A Regressao Logistica combina probabilidades;
-o SVM combina margens de decisao, que nao representam probabilidades.
+`docs/manifests/ufmg_web_model_catalog_v1.json`. O catalogo contem seis ensembles de cinco folds:
+Regressao Logistica com TF-IDF (recomendado e padrao), SVM linear com TF-IDF, CNN, BiLSTM com
+embeddings aprendidos, BiLSTM com GloVe e BERTimbau com fine-tuning completo. O SVM combina margens
+de decisao, que nao representam probabilidades; os demais combinam probabilidades por soft voting.
 
 Ative primeiro o ambiente virtual no PowerShell:
 
