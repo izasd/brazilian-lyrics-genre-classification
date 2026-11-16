@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "experiment": "ufmg_final_test_ensemble_v1",
+  "execution_date": "2026-10-02",
+  "test_evaluated": true,
+  "test_used_for_selection": false,
+  "test_rows": 1099,
+  "test_groups": 129,
+  "configuration_sha256": "e6cdd88503432e670b0dccfd26665c5d76a18b10648b1394bc1cd33a011beef8",
+  "artifact_lock_sha256": "fb1e11d47a086aaa73b12684151bad8126525bf5be9d4588fe914c11d75aaf12",
+  "experiment_report_sha256": "859909e5b5470934db8248c8e817ade14d6c2fb72ea2a176d1cfc34d472f4ed9",
+  "comparison_csv_sha256": "b5aba28e7d7ad216ad4c563da4dd21f8eeca117e05961d82d61d79f656d4083d",
+  "audit_report_sha256": "ad8683e1e40b3118f892bbc7b207e844e4a36095bc58646e34a0f8697578bde5",
+  "output_manifest": {
+    "algorithm": "sha256(path + NUL + size + NUL + sha256 + LF)",
+    "file_count_before_audit": 154,
+    "size_bytes_total_before_audit": 17959541,
+    "sha256": "450018869987e0244fac46af39f405d79d0b6a8e465d7a58b1cc89fcb77e6dc9"
+  },
+  "audit": {
+    "all_checks_passed": true,
+    "prediction_files": 48,
+    "figure_files": 48,
+    "lyrics_columns_in_predictions": 0,
+    "max_probability_sum_error": 1.597218211024653e-7,
+    "max_ensemble_aggregation_error": 6.661338147750939e-16
+  },
+  "results": [
+    {
+      "configuration": "logreg_tfidf",
+      "ensemble_method": "soft_voting",
+      "individual_f1_macro_mean": 0.26653483678107637,
+      "individual_f1_macro_std": 0.008297747269811629,
+      "ensemble_f1_macro": 0.2856347127800132,
+      "ensemble_accuracy": 0.3275705186533212,
+      "ensemble_delta_f1_vs_individual_mean": 0.01909987599893681
+    },
+    {
+      "configuration": "svm_linear_tfidf",
+      "ensemble_method": "mean_decision_score",
+      "individual_f1_macro_mean": 0.2583849813734479,
+      "individual_f1_macro_std": 0.004942359927566656,
+      "ensemble_f1_macro": 0.26113944173395875,
+      "ensemble_accuracy": 0.3093721565059145,
+      "ensemble_delta_f1_vs_individual_mean": 0.0027544603605108575
+    },
+    {
+      "configuration": "cnn",
+      "ensemble_method": "soft_voting",
+      "individual_f1_macro_mean": 0.18074943379059166,
+      "individual_f1_macro_std": 0.019426612963607443,
+      "ensemble_f1_macro": 0.18480454122857334,
+      "ensemble_accuracy": 0.26387625113739765,
+      "ensemble_delta_f1_vs_individual_mean": 0.004055107437981681
+    },
+    {
+      "configuration": "bilstm_random",
+      "ensemble_method": "soft_voting",
+      "individual_f1_macro_mean": 0.19656102637396175,
+      "individual_f1_macro_std": 0.008882463685231972,
+      "ensemble_f1_macro": 0.22254786280820527,
+      "ensemble_accuracy": 0.24931756141947226,
+      "ensemble_delta_f1_vs_individual_mean": 0.025986836434243515
+    },
+    {
+      "configuration": "bilstm_glove",
+      "ensemble_method": "soft_voting",
+      "individual_f1_macro_mean": 0.18681004395190026,
+      "individual_f1_macro_std": 0.029473046969525567,
+      "ensemble_f1_macro": 0.22735515313906263,
+      "ensemble_accuracy": 0.24476797088262056,
+      "ensemble_delta_f1_vs_individual_mean": 0.040545109187162365
+    },
+    {
+      "configuration": "bertimbau_frozen",
+      "ensemble_method": "soft_voting",
+      "individual_f1_macro_mean": 0.2227628184005442,
+      "individual_f1_macro_std": 0.0065873946529397655,
+      "ensemble_f1_macro": 0.21821575793131784,
+      "ensemble_accuracy": 0.25659690627843496,
+      "ensemble_delta_f1_vs_individual_mean": -0.004547060469226372
+    },
+    {
+      "configuration": "bertimbau_partial_one_layer",
+      "ensemble_method": "soft_voting",
+      "individual_f1_macro_mean": 0.23149352472530255,
+      "individual_f1_macro_std": 0.01025660204801742,
+      "ensemble_f1_macro": 0.22755143992455718,
+      "ensemble_accuracy": 0.29390354868061874,
+      "ensemble_delta_f1_vs_individual_mean": -0.003942084800745371
+    },
+    {
+      "configuration": "bertimbau_full_finetuning",
+      "ensemble_method": "soft_voting",
+      "individual_f1_macro_mean": 0.24603822734652328,
+      "individual_f1_macro_std": 0.01229103480723243,
+      "ensemble_f1_macro": 0.23997830702690873,
+      "ensemble_accuracy": 0.3248407643312102,
+      "ensemble_delta_f1_vs_individual_mean": -0.0060599203196145535
+    }
+  ]
+}

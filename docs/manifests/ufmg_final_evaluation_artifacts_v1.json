@@ -1,0 +1,833 @@
+{
+  "schema_version": 1,
+  "evaluation_config": "docs/manifests/ufmg_final_evaluation_v1.json",
+  "evaluation_config_sha256": "e6cdd88503432e670b0dccfd26665c5d76a18b10648b1394bc1cd33a011beef8",
+  "benchmark_sha256": "e8768e031d94a1e36c00205d2c35e8a32c3b8d88d31892684a593784d30f868e",
+  "manifest_sha256": "c553b978653ad1adee021f72c8d28fffbcf0291fc07436ecf06a0399ea4d74be",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "models": [
+    "logreg_tfidf",
+    "svm_linear_tfidf",
+    "cnn",
+    "bilstm_random",
+    "bilstm_glove",
+    "bertimbau_frozen",
+    "bertimbau_partial_one_layer",
+    "bertimbau_full_finetuning"
+  ],
+  "artifact_count": 100,
+  "artifact_size_bytes_total": 2529875812,
+  "artifacts": [
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/linearsvc/artist/fold_0.joblib",
+      "size_bytes": 3542608,
+      "sha256": "13a23d42a15bc4a7c110b373972cae0e6557aea9cad055107cd8af3be18f7bda",
+      "owners": [
+        "svm_linear_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/linearsvc/artist/fold_1.joblib",
+      "size_bytes": 3757472,
+      "sha256": "d7adec4c8d45d5e230d2d52ed3cc74d0a5c16f8c3adb9cd2e1e43894203f9446",
+      "owners": [
+        "svm_linear_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/linearsvc/artist/fold_2.joblib",
+      "size_bytes": 3565600,
+      "sha256": "ea2bcf3cfea668c1706b0c7a45d90a7e70088fb69b2f0db27b3a61c9e642812f",
+      "owners": [
+        "svm_linear_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/linearsvc/artist/fold_3.joblib",
+      "size_bytes": 3839168,
+      "sha256": "6f65158a89b1f7588badd4e436c5b98f63deb4dd4793261f25a5285b7ad59478",
+      "owners": [
+        "svm_linear_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/linearsvc/artist/fold_4.joblib",
+      "size_bytes": 3670000,
+      "sha256": "8d5c513a53367918135ab46a92707f6161cdbef7bc7ae156b52f5f31d6c87e6d",
+      "owners": [
+        "svm_linear_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/logreg/artist/fold_0.joblib",
+      "size_bytes": 3542740,
+      "sha256": "80b3276e7fc316176f252544e1e536d62f96860754cd9435ab16dd64fd873127",
+      "owners": [
+        "logreg_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/logreg/artist/fold_1.joblib",
+      "size_bytes": 3757604,
+      "sha256": "0a2b6ef6122afe3cd94b2b85e5acf56998c672414b08c29cb9494d084745732c",
+      "owners": [
+        "logreg_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/logreg/artist/fold_2.joblib",
+      "size_bytes": 3565732,
+      "sha256": "c9349431692670cb765c3d8d0c17c96eaa2b61cac4f308dc298640323cd2700b",
+      "owners": [
+        "logreg_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/logreg/artist/fold_3.joblib",
+      "size_bytes": 3839300,
+      "sha256": "b86c27f0c319930c8764c9c7fb7747d2249919ce2fda0cd49b54ac5d66499dd7",
+      "owners": [
+        "logreg_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/logreg/artist/fold_4.joblib",
+      "size_bytes": 3670132,
+      "sha256": "8faa892611108581b967a0b42113ab6adaa96806b188e0a3def5bb737068a9ba",
+      "owners": [
+        "logreg_tfidf"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/base_config/config.json",
+      "size_bytes": 1338,
+      "sha256": "360fe8cc8f9a56e43653626ec57f6ef363c4a79c7193c799bc290cac6636c140",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/bertimbau_full_finetuning/fold_0/trainable_state.pt",
+      "size_bytes": 435788453,
+      "sha256": "a0329e1a6ce52f445783c911fc90898f64e986f97f356db9b9c3851f319a83c8",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/bertimbau_full_finetuning/fold_1/trainable_state.pt",
+      "size_bytes": 435788453,
+      "sha256": "9151562e7c66663d702b57f7a8edb18527a6d38941bf498fb7b076492c1b9272",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/bertimbau_full_finetuning/fold_2/trainable_state.pt",
+      "size_bytes": 435788453,
+      "sha256": "4ed46a176aceb144165f6e70ef9ea5100d2d51f29b3bcf6d2a2d4ae7488c4fdb",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/bertimbau_full_finetuning/fold_3/trainable_state.pt",
+      "size_bytes": 435788453,
+      "sha256": "d3605c3adcb5ebe0e2629b52cb7337e135bc12468466d4381167bac6914e9011",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/bertimbau_full_finetuning/fold_4/trainable_state.pt",
+      "size_bytes": 435788453,
+      "sha256": "b68de9948c45a216592bf59471a32f9ec61c3d18c33bcc1a74b5995bc245a813",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/tokenizer/tokenizer.json",
+      "size_bytes": 677790,
+      "sha256": "bcc8fe4209dffce14189a4319759f834e84c7df0a0bee8bfc6b576d4e2c6d387",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/tokenizer/tokenizer_config.json",
+      "size_bytes": 395,
+      "sha256": "a350de5ef4f35840047a6ecbbdb93380cc424fc9cde8ecf6306c34071da1378d",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/base_config/config.json",
+      "size_bytes": 1337,
+      "sha256": "b0fbadcbc8c38415a078481a2c52844c7ccde63f7cee5e6ae970567cc7b89a20",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/bertimbau_frozen/fold_0/classifier.pt",
+      "size_bytes": 29949,
+      "sha256": "be2b0c08b42fa765add4b1774daf37a41167af0a306bf3bbbebb12b348c5cece",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/bertimbau_frozen/fold_1/classifier.pt",
+      "size_bytes": 29949,
+      "sha256": "b5141f2adbf9e5db2353f2da5a57fb87740fc917e733a8e9eaf63dd1eedab348",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/bertimbau_frozen/fold_2/classifier.pt",
+      "size_bytes": 29949,
+      "sha256": "2e294e71c65657743c5574870d12585e5f8b0bd50e8ccf6e740c98d74225332f",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/bertimbau_frozen/fold_3/classifier.pt",
+      "size_bytes": 29949,
+      "sha256": "d09dd836819b9a9bef71709ac064709c28fb5b38987c712d5683de670e85489f",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/bertimbau_frozen/fold_4/classifier.pt",
+      "size_bytes": 29949,
+      "sha256": "fcc2c597416cc29125097a9979c532ec9aad06357cb7e06062936c035863e7d4",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/tokenizer/tokenizer.json",
+      "size_bytes": 678055,
+      "sha256": "aff45e25b95007875ca619332e2cff6db4a461c67ee00a4afcceb41499b257bb",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/tokenizer/tokenizer_config.json",
+      "size_bytes": 395,
+      "sha256": "a350de5ef4f35840047a6ecbbdb93380cc424fc9cde8ecf6306c34071da1378d",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/base_config/config.json",
+      "size_bytes": 1337,
+      "sha256": "b0fbadcbc8c38415a078481a2c52844c7ccde63f7cee5e6ae970567cc7b89a20",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/bertimbau_partial_one_layer/fold_0/trainable_state.pt",
+      "size_bytes": 28387117,
+      "sha256": "962adf4c156b8e1003e52b06c47811a0ca43242a1abbf9f1e2e9793cde02ed9a",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/bertimbau_partial_one_layer/fold_1/trainable_state.pt",
+      "size_bytes": 28387117,
+      "sha256": "4ddeb3ade7e36667fed3ce38dccf214e12947f0ecb1aa8f029978d30069d79c9",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/bertimbau_partial_one_layer/fold_2/trainable_state.pt",
+      "size_bytes": 28387117,
+      "sha256": "516cb7267011189a52dbedad47be0bd8d35185eb81477a438e9434fb0ca23bd1",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/bertimbau_partial_one_layer/fold_3/trainable_state.pt",
+      "size_bytes": 28387117,
+      "sha256": "a94c359cbf3f27011230e7dd3728afd4b0a9d3f27e3b01de806369a1d1bb8d07",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/bertimbau_partial_one_layer/fold_4/trainable_state.pt",
+      "size_bytes": 28387117,
+      "sha256": "b6f95217086f31315e20aac0f9a5c5404ae192659a056e5f5cb013c61b0e15b2",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/tokenizer/tokenizer.json",
+      "size_bytes": 677790,
+      "sha256": "bcc8fe4209dffce14189a4319759f834e84c7df0a0bee8bfc6b576d4e2c6d387",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/tokenizer/tokenizer_config.json",
+      "size_bytes": 395,
+      "sha256": "a350de5ef4f35840047a6ecbbdb93380cc424fc9cde8ecf6306c34071da1378d",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_0/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_0/model.pt",
+      "size_bytes": 8763424,
+      "sha256": "f34c924e0a1c70e8b06997196055df3a0a1a53ac7eb6b063099d941da9150157",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_0/vocabulary.json",
+      "size_bytes": 475721,
+      "sha256": "172d26732d7720a8acaefd4aaa4f2bde0615a9e8ae3dafa50c05036a16997e13",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_1/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_1/model.pt",
+      "size_bytes": 9116576,
+      "sha256": "ba75ef35e1e0d458ca971d0d05af8b7fe64e610ef55ad842e8bf0e1e3e256662",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_1/vocabulary.json",
+      "size_bytes": 495260,
+      "sha256": "fefd3468f21374807f32a42b057673ab616a59a21936ad27ebc07c38337a53f0",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_2/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_2/model.pt",
+      "size_bytes": 8848992,
+      "sha256": "47604e07b2183e136d5408900533603286d27afbd9c12658ea21583e0fece3a6",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_2/vocabulary.json",
+      "size_bytes": 479767,
+      "sha256": "00bf47397c7d962a4cbd40d9d83c2940842a5a917af5e719e5f5d03c7d8e08ee",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_3/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_3/model.pt",
+      "size_bytes": 9255008,
+      "sha256": "79a63e20e9e25cbd06599a0d0cc396d3109af78d8b2fc8615dfdb5512e184a99",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_3/vocabulary.json",
+      "size_bytes": 504301,
+      "sha256": "c7d48218bc8104cf66e9552b5fb45b13eb45110e212c9bb5eb66b6745af401b6",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_4/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_4/model.pt",
+      "size_bytes": 8970592,
+      "sha256": "84c0d31d64d3ef9350ef5a224d4d3aa5f885e1ffbd019aade6928744bb4fcf17",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_4/vocabulary.json",
+      "size_bytes": 487201,
+      "sha256": "5572cf5711dd14bff3d45759214af145aea6701c74a28801d7333aaa5b908675",
+      "owners": [
+        "bilstm_glove"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_0/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_0/model.pt",
+      "size_bytes": 11476064,
+      "sha256": "d0f6eeec9e2dce6d314ae339af12d5d6af9a1e4286b2b292e06d7002cfe500ff",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_0/vocabulary.json",
+      "size_bytes": 475721,
+      "sha256": "172d26732d7720a8acaefd4aaa4f2bde0615a9e8ae3dafa50c05036a16997e13",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_1/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_1/model.pt",
+      "size_bytes": 11928160,
+      "sha256": "7abca86c7f2cc45393b356c64dfc305aaab38fbba36d43e3d4104473d050ce80",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_1/vocabulary.json",
+      "size_bytes": 495260,
+      "sha256": "fefd3468f21374807f32a42b057673ab616a59a21936ad27ebc07c38337a53f0",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_2/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_2/model.pt",
+      "size_bytes": 11585632,
+      "sha256": "4aedb2727a87343f03c960267ebb510e45021d7d4a8d82faad5620bfcbff2de5",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_2/vocabulary.json",
+      "size_bytes": 479767,
+      "sha256": "00bf47397c7d962a4cbd40d9d83c2940842a5a917af5e719e5f5d03c7d8e08ee",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_3/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_3/model.pt",
+      "size_bytes": 12105312,
+      "sha256": "2a004a61a8c18cc5b7a6d8fac9d162c12761f3c35119433b0ab30877757591db",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_3/vocabulary.json",
+      "size_bytes": 504301,
+      "sha256": "c7d48218bc8104cf66e9552b5fb45b13eb45110e212c9bb5eb66b6745af401b6",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_4/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_4/model.pt",
+      "size_bytes": 11741280,
+      "sha256": "896efad8c0ae95a16c03703aed9d829f54e1bf9f4d1e277cecf04b7e552dcfaf",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_4/vocabulary.json",
+      "size_bytes": 487201,
+      "sha256": "5572cf5711dd14bff3d45759214af145aea6701c74a28801d7333aaa5b908675",
+      "owners": [
+        "bilstm_random"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_0/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_0/model.pt",
+      "size_bytes": 11375851,
+      "sha256": "d5477fe3e5ffe051bb58639a71ce07f1788d0e7d6c8b7b23b0ebabbe0ae4d27b",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_0/vocabulary.json",
+      "size_bytes": 475721,
+      "sha256": "172d26732d7720a8acaefd4aaa4f2bde0615a9e8ae3dafa50c05036a16997e13",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_1/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_1/model.pt",
+      "size_bytes": 11827947,
+      "sha256": "ccac6a1ba9ca274fed4bd1be9da5225ae2bca3dafb2d723fd889bfc0b7979086",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_1/vocabulary.json",
+      "size_bytes": 495260,
+      "sha256": "fefd3468f21374807f32a42b057673ab616a59a21936ad27ebc07c38337a53f0",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_2/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_2/model.pt",
+      "size_bytes": 11485419,
+      "sha256": "e6667f430c596f7216b6916020846bb71c93dc15e6ef998680eee6931dc3bbc6",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_2/vocabulary.json",
+      "size_bytes": 479767,
+      "sha256": "00bf47397c7d962a4cbd40d9d83c2940842a5a917af5e719e5f5d03c7d8e08ee",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_3/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_3/model.pt",
+      "size_bytes": 12005099,
+      "sha256": "f59a064d69605976c565665bf86652db9daf5240e9f3c1639de8ab8ff8f36385",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_3/vocabulary.json",
+      "size_bytes": 504301,
+      "sha256": "c7d48218bc8104cf66e9552b5fb45b13eb45110e212c9bb5eb66b6745af401b6",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_4/labels.json",
+      "size_bytes": 355,
+      "sha256": "7ad189852523324db6cbe3f257606b5ceff33d2243dd0135db59a58f8a889191",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_4/model.pt",
+      "size_bytes": 11641067,
+      "sha256": "b9cb417d92d2644bfb7f5294ed447998629c1c63c99cd2f9cc36f19d942f6718",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_4/vocabulary.json",
+      "size_bytes": 487201,
+      "sha256": "5572cf5711dd14bff3d45759214af145aea6701c74a28801d7333aaa5b908675",
+      "owners": [
+        "cnn"
+      ]
+    },
+    {
+      "path": "requirements-neural.txt",
+      "size_bytes": 71,
+      "sha256": "91f888514e96be53ecedda8c611efdc3ff1760dddf77dfcd8d93318ba96338df",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "requirements-transformer.txt",
+      "size_bytes": 48,
+      "sha256": "bd80e319c6af16b2962546b966e8ab78705fc36a294836f0a4ce9bc6f63db008",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 190,
+      "sha256": "bdf774c2af7061231ee0e21af82e5c06daec45394db7bbadf34c079909d84a1c",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "results/metrics/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/experiment_report.json",
+      "size_bytes": 99012,
+      "sha256": "49ba63a8cfbdab7b75e5b122cb4feb603fc630eb5d358b2a2d5ee7af0684b7eb",
+      "owners": [
+        "logreg_tfidf",
+        "svm_linear_tfidf"
+      ]
+    },
+    {
+      "path": "results/metrics/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/experiment_report.json",
+      "size_bytes": 39136,
+      "sha256": "28157f49e857f47b9d538325b718d34eecf59d43b496031529775ef808175278",
+      "owners": [
+        "bertimbau_full_finetuning"
+      ]
+    },
+    {
+      "path": "results/metrics/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/experiment_report.json",
+      "size_bytes": 60357,
+      "sha256": "b99a4ba3fdc0811cd99a6351e622f409ce3892743c48ac550512064a44db910e",
+      "owners": [
+        "bertimbau_frozen"
+      ]
+    },
+    {
+      "path": "results/metrics/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/experiment_report.json",
+      "size_bytes": 41709,
+      "sha256": "2fecf36165c12cc41259d382dfc6a4681dd31b2e6f3859550c34562a80a216c7",
+      "owners": [
+        "bertimbau_partial_one_layer"
+      ]
+    },
+    {
+      "path": "results/metrics/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/experiment_report.json",
+      "size_bytes": 151962,
+      "sha256": "1bc248970278bdc4707be90df5273bd0e32619e1c45b3c019ca8764d7725df62",
+      "owners": [
+        "bilstm_glove",
+        "bilstm_random",
+        "cnn"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "size_bytes": 2673,
+      "sha256": "e0c8befb2b3e6c80904c3cfdf65957bc5998ddbd0879aa480bf475d703fccee7",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/evaluate.py",
+      "size_bytes": 4003,
+      "sha256": "fb159cc1078b4f2e3c8184bc92044f727baf0fe317fabd0d01f6d232a63fc3e3",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/evaluate_fixed_test.py",
+      "size_bytes": 48783,
+      "sha256": "2648563932f5063b0983e07698c82aa8f841bd51f370a1d31e42bc4374fbd12f",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/io_utils.py",
+      "size_bytes": 1179,
+      "sha256": "a40088283c7d0d086ff8af991762f611c786918ae92bbc9133a6f47784b7f333",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/neural_models.py",
+      "size_bytes": 19986,
+      "sha256": "83bc24fd11f7d896af9954f70d922f5dcdc24d6bbb9300ebe1faf1a1c550746e",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/train_baseline.py",
+      "size_bytes": 12759,
+      "sha256": "0abd0f9a607878f6840c3094ac1e0c3988178a3a6df977afeeb2311028474f76",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/train_bertimbau.py",
+      "size_bytes": 24036,
+      "sha256": "a38571181401f45d6bbdd2a42711bfdf10c90c9ed055a2721b037d6ea3c8f8fb",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/train_fixed_cv_baselines.py",
+      "size_bytes": 25705,
+      "sha256": "d358af02829134b121687bedc837a109e014c373939b370ca7032cb605769739",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/train_fixed_cv_bertimbau.py",
+      "size_bytes": 37898,
+      "sha256": "d7d6e80297b0260f77bb5b7cd5307ad0b5a9e148f07d560cc63e3fc609cc8bba",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    },
+    {
+      "path": "src/train_fixed_cv_bertimbau_partial.py",
+      "size_bytes": 29959,
+      "sha256": "98b30b0d4f8874e14076e8c1084900330b7a119e757de37badca4ab83d368eb1",
+      "owners": [
+        "evaluation_runtime"
+      ]
+    }
+  ],
+  "test_data_loaded": false,
+  "test_evaluated": false
+}

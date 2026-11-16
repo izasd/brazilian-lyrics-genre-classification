@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "name": "ufmg_final_evaluation_v1",
+  "test_used_for_selection": false,
+  "evaluation_runtime_artifacts": [
+    "src/evaluate_fixed_test.py",
+    "src/config.py",
+    "src/evaluate.py",
+    "src/io_utils.py",
+    "src/neural_models.py",
+    "src/train_baseline.py",
+    "src/train_bertimbau.py",
+    "src/train_fixed_cv_baselines.py",
+    "src/train_fixed_cv_bertimbau.py",
+    "src/train_fixed_cv_bertimbau_partial.py",
+    "requirements.txt",
+    "requirements-neural.txt",
+    "requirements-transformer.txt"
+  ],
+  "benchmark": {
+    "sha256": "e8768e031d94a1e36c00205d2c35e8a32c3b8d88d31892684a593784d30f868e",
+    "manifest_sha256": "c553b978653ad1adee021f72c8d28fffbcf0291fc07436ecf06a0399ea4d74be",
+    "split": "test",
+    "expected_rows": 1099,
+    "expected_groups": 129,
+    "labels": [
+      "forr\u00f3",
+      "gospel/religioso",
+      "mpb",
+      "pop",
+      "rap",
+      "rock",
+      "rom\u00e2ntico",
+      "samba",
+      "sertanejo"
+    ]
+  },
+  "folds": [0, 1, 2, 3, 4],
+  "models": [
+    {
+      "name": "logreg_tfidf",
+      "family": "sklearn",
+      "classifier": "logreg",
+      "output_kind": "probability",
+      "ensemble_method": "soft_voting",
+      "training_report": "results/metrics/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/experiment_report.json",
+      "training_selector": {
+        "classifier": "logreg",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "model": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/logreg/artist/fold_{fold}.joblib"
+      }
+    },
+    {
+      "name": "svm_linear_tfidf",
+      "family": "sklearn",
+      "classifier": "linearsvc",
+      "output_kind": "decision_score",
+      "ensemble_method": "mean_decision_score",
+      "training_report": "results/metrics/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/experiment_report.json",
+      "training_selector": {
+        "classifier": "linearsvc",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "model": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/linearsvc/artist/fold_{fold}.joblib"
+      }
+    },
+    {
+      "name": "cnn",
+      "family": "torch_text",
+      "output_kind": "probability",
+      "ensemble_method": "soft_voting",
+      "batch_size": 128,
+      "training_report": "results/metrics/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/experiment_report.json",
+      "training_selector": {
+        "configuration": "cnn",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "model": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_{fold}/model.pt",
+        "vocabulary": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_{fold}/vocabulary.json",
+        "labels": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/cnn/fold_{fold}/labels.json"
+      }
+    },
+    {
+      "name": "bilstm_random",
+      "family": "torch_text",
+      "output_kind": "probability",
+      "ensemble_method": "soft_voting",
+      "batch_size": 128,
+      "training_report": "results/metrics/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/experiment_report.json",
+      "training_selector": {
+        "configuration": "bilstm_random",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "model": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_{fold}/model.pt",
+        "vocabulary": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_{fold}/vocabulary.json",
+        "labels": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_random/fold_{fold}/labels.json"
+      }
+    },
+    {
+      "name": "bilstm_glove",
+      "family": "torch_text",
+      "output_kind": "probability",
+      "ensemble_method": "soft_voting",
+      "batch_size": 128,
+      "training_report": "results/metrics/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/experiment_report.json",
+      "training_selector": {
+        "configuration": "bilstm_glove",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "model": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_{fold}/model.pt",
+        "vocabulary": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_{fold}/vocabulary.json",
+        "labels": "models/fixed_cv_neural/ufmg_benchmark_cv5_neural_balanced_v1/bilstm_glove/fold_{fold}/labels.json"
+      }
+    },
+    {
+      "name": "bertimbau_frozen",
+      "family": "bert_frozen",
+      "output_kind": "probability",
+      "ensemble_method": "soft_voting",
+      "model_name": "neuralmind/bert-base-portuguese-cased",
+      "model_revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+      "max_len": 128,
+      "batch_size": 32,
+      "mixed_precision": "fp16",
+      "training_report": "results/metrics/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/experiment_report.json",
+      "training_selector": {
+        "configuration": "bertimbau_frozen",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "checkpoint": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/bertimbau_frozen/fold_{fold}/classifier.pt"
+      },
+      "shared_artifacts": {
+        "labels": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/labels.json",
+        "tokenizer": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/tokenizer/tokenizer.json",
+        "tokenizer_config": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/tokenizer/tokenizer_config.json",
+        "base_config": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_frozen_balanced_v1/base_config/config.json"
+      }
+    },
+    {
+      "name": "bertimbau_partial_one_layer",
+      "family": "bert_trainable",
+      "output_kind": "probability",
+      "ensemble_method": "soft_voting",
+      "model_name": "neuralmind/bert-base-portuguese-cased",
+      "model_revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+      "trainable_encoder_layers": 1,
+      "max_len": 128,
+      "batch_size": 32,
+      "mixed_precision": "fp16",
+      "training_report": "results/metrics/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/experiment_report.json",
+      "training_selector": {
+        "configuration": "bertimbau_partial_one_layer",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "checkpoint": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/bertimbau_partial_one_layer/fold_{fold}/trainable_state.pt"
+      },
+      "shared_artifacts": {
+        "labels": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/labels.json",
+        "tokenizer": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/tokenizer/tokenizer.json",
+        "tokenizer_config": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/tokenizer/tokenizer_config.json",
+        "base_config": "models/fixed_cv_bertimbau/ufmg_benchmark_cv5_bertimbau_partial_balanced_v1/base_config/config.json"
+      }
+    },
+    {
+      "name": "bertimbau_full_finetuning",
+      "family": "bert_trainable",
+      "output_kind": "probability",
+      "ensemble_method": "soft_voting",
+      "model_name": "neuralmind/bert-base-portuguese-cased",
+      "model_revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+      "trainable_encoder_layers": -1,
+      "max_len": 128,
+      "batch_size": 4,
+      "mixed_precision": "fp16",
+      "training_report": "results/metrics/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/experiment_report.json",
+      "training_selector": {
+        "configuration": "bertimbau_full_finetuning",
+        "protocol": "artist"
+      },
+      "fold_artifacts": {
+        "checkpoint": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/bertimbau_full_finetuning/fold_{fold}/trainable_state.pt"
+      },
+      "shared_artifacts": {
+        "labels": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/labels.json",
+        "tokenizer": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/tokenizer/tokenizer.json",
+        "tokenizer_config": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/tokenizer/tokenizer_config.json",
+        "base_config": "models/fixed_cv_bertimbau/ufmg_benchmark_artist_cv5_bertimbau_full_balanced_seed42_v2/base_config/config.json"
+      }
+    }
+  ]
+}

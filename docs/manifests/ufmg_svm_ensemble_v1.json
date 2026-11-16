@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "model_id": "svm_linear_tfidf",
+  "name": "ufmg_svm_artist_cv5_ensemble_v1",
+  "display_name": "Ensemble UFMG TF-IDF + SVM Linear",
+  "family": "sklearn",
+  "artifact_type": "sklearn_decision_score_ensemble",
+  "output_kind": "decision_score",
+  "ensemble_method": "mean_decision_score",
+  "recommended": false,
+  "description": "Baseline TF-IDF com SVM linear; combina os escores de decisao dos cinco folds.",
+  "input_column": "lyrics",
+  "target_column": "genre",
+  "control_columns_not_used_as_features": [
+    "lyric_id",
+    "group_id",
+    "split",
+    "artist_fold",
+    "song_fold"
+  ],
+  "selection_basis": "Configuracao avaliada nos mesmos cinco folds agrupados por artista.",
+  "test_used_for_selection": false,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "labels": [
+    "forr\u00f3",
+    "gospel/religioso",
+    "mpb",
+    "pop",
+    "rap",
+    "rock",
+    "rom\u00e2ntico",
+    "samba",
+    "sertanejo"
+  ],
+  "fold_artifact_pattern": "models/fixed_cv_baselines/ufmg_benchmark_cv5_baselines_v1/linearsvc/artist/fold_{fold}.joblib",
+  "metrics": {
+    "development_f1_macro_mean": 0.2515,
+    "development_f1_macro_std": 0.0172,
+    "frozen_test_f1_macro": 0.2611,
+    "frozen_test_accuracy": 0.3094
+  },
+  "source_evaluation_manifest": "docs/manifests/ufmg_final_evaluation_v1.json",
+  "source_output_manifest": "docs/manifests/ufmg_final_test_outputs_v1.json"
+}

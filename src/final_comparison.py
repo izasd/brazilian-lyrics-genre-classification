@@ -52,6 +52,13 @@ MODEL_SPECS = [
         "cv_f1_macro": None,
         "cv_accuracy": None,
     },
+    {
+        "model": "bertimbau_base_partial_1_cuda",
+        "label": "BERTimbau parcial (1 camada)",
+        "family": "transformer",
+        "cv_f1_macro": None,
+        "cv_accuracy": None,
+    },
 ]
 
 
@@ -60,6 +67,8 @@ def artifact_size_bytes(model_name: str, metrics: dict[str, Any]) -> int:
         return int(metrics["model_size_bytes"])
 
     model_path = Path(metrics["model_path"])
+    if not model_path.exists():
+        model_path = MODELS_DIR / model_path.name
     if model_path.is_dir():
         return sum(path.stat().st_size for path in model_path.rglob("*") if path.is_file())
 
@@ -140,6 +149,9 @@ def save_csv(rows: list[dict[str, Any]], output_path: Path) -> None:
 
 def save_figure(rows: list[dict[str, Any]], output_path: Path) -> None:
     require_package("matplotlib")
+    import matplotlib
+
+    matplotlib.use("Agg", force=True)
     import matplotlib.pyplot as plt
 
     ordered = list(reversed(rows))

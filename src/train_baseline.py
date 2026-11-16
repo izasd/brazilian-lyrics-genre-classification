@@ -29,6 +29,10 @@ def load_dataframe(path: Path):
     df = df.dropna(subset=["lyrics", "genre"]).copy()
     df["lyrics"] = df["lyrics"].astype(str)
     df["genre"] = df["genre"].astype(str)
+    if "split" in df.columns:
+        df["split"] = df["split"].astype(str).str.lower()
+    if "group_id" in df.columns:
+        df["group_id"] = df["group_id"].astype(str)
     return df
 
 
@@ -41,6 +45,7 @@ def build_pipeline(
     min_df: int,
     max_df: float,
     max_features: int,
+    random_state: int = DEFAULT_RANDOM_STATE,
 ):
     require_package("sklearn", "scikit-learn")
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -89,10 +94,10 @@ def build_pipeline(
         model = LogisticRegression(
             max_iter=1000,
             class_weight="balanced",
-            random_state=DEFAULT_RANDOM_STATE,
+            random_state=random_state,
         )
     elif classifier == "linearsvc":
-        model = LinearSVC(class_weight="balanced", random_state=DEFAULT_RANDOM_STATE)
+        model = LinearSVC(class_weight="balanced", random_state=random_state)
     elif classifier == "nb":
         model = MultinomialNB()
     else:
@@ -122,17 +127,34 @@ def cross_validate_if_possible(
     max_features: int,
 ) -> dict[str, float | int | None]:
     require_package("sklearn", "scikit-learn")
-    from sklearn.model_selection import StratifiedKFold
+    from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
     min_class_size = int(df["genre"].value_counts().min())
-    if folds < 2 or min_class_size < 2:
+    uses_groups = "group_id" in df.columns
+    min_group_count = (
+        int(df.groupby("genre")["group_id"].nunique().min()) if uses_groups else min_class_size
+    )
+    if folds < 2 or min_group_count < 2:
         return {"folds_requested": folds, "folds_used": None, "reason": "classes insuficientes para k-fold"}
-    folds_used = min(folds, min_class_size)
-    splitter = StratifiedKFold(n_splits=folds_used, shuffle=True, random_state=random_state)
+    folds_used = min(folds, min_group_count)
+    if uses_groups:
+        splitter = StratifiedGroupKFold(
+            n_splits=folds_used,
+            shuffle=True,
+            random_state=random_state,
+        )
+        split_iterator = splitter.split(df["lyrics"], df["genre"], groups=df["group_id"])
+    else:
+        splitter = StratifiedKFold(
+            n_splits=folds_used,
+            shuffle=True,
+            random_state=random_state,
+        )
+        split_iterator = splitter.split(df["lyrics"], df["genre"])
     f1_scores: list[float] = []
     accuracy_scores: list[float] = []
 
-    for train_idx, valid_idx in splitter.split(df["lyrics"], df["genre"]):
+    for train_idx, valid_idx in split_iterator:
         train_df = df.iloc[train_idx]
         valid_df = df.iloc[valid_idx]
         pipeline = build_pipeline(
@@ -153,6 +175,7 @@ def cross_validate_if_possible(
     return {
         "folds_requested": folds,
         "folds_used": folds_used,
+        "group_aware": uses_groups,
         "accuracy_mean": mean(accuracy_scores),
         "accuracy_std": pstdev(accuracy_scores) if len(accuracy_scores) > 1 else 0.0,
         "f1_macro_mean": mean(f1_scores),
@@ -185,12 +208,18 @@ def train_baseline(
         raise SystemExit("ngram-min nao pode ser maior que ngram-max.")
 
     df = load_dataframe(data_path)
-    train_df, test_df = train_test_split(
-        df,
-        test_size=test_size,
-        stratify=df["genre"],
-        random_state=random_state,
-    )
+    if "split" in df.columns and {"train", "test"}.issubset(set(df["split"])):
+        train_df = df[df["split"].isin({"train", "valid"})].copy()
+        test_df = df[df["split"] == "test"].copy()
+        split_strategy = "predefined_group_split"
+    else:
+        train_df, test_df = train_test_split(
+            df,
+            test_size=test_size,
+            stratify=df["genre"],
+            random_state=random_state,
+        )
+        split_strategy = "stratified_random_split"
 
     started_at = time.perf_counter()
     cv_report = (
@@ -229,6 +258,15 @@ def train_baseline(
     metrics["model"] = model_name
     metrics["train_size"] = int(len(train_df))
     metrics["test_size"] = int(len(test_df))
+    metrics["split_strategy"] = split_strategy
+    if "split" in df.columns:
+        metrics["predefined_split_distribution"] = {
+            str(split): {
+                str(genre): int(count)
+                for genre, count in subset["genre"].value_counts().sort_index().items()
+            }
+            for split, subset in df.groupby("split")
+        }
     if feature_set == "word-char":
         metrics["vectorizer_config"] = {
             "feature_set": feature_set,

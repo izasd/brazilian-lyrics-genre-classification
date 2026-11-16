@@ -17,17 +17,34 @@ from .config import (
 from .io_utils import read_json, require_package, safe_slug, write_json
 
 
+FALLBACK_MODEL_NAMES = (
+    "baseline_tfidf_logreg_word_1_2_final",
+    "baseline_tfidf_logreg_word_1_2_cv5",
+    "baseline_tfidf_logreg_word_1_2",
+    "baseline_tfidf_logreg",
+)
+
+
 def resolve_model_path(model: str) -> Path:
     path = Path(model)
     if path.exists():
         return path
     if model == "best":
         recommendation_path = ANALYSIS_DIR / "recomendacao_modelo_final.json"
-        if not recommendation_path.exists():
-            raise SystemExit(
-                "Recomendacao final nao encontrada. Execute `python -m src.final_comparison`."
-            )
-        model = read_json(recommendation_path)["recommended_primary_model"]
+        candidates: list[str] = []
+        if recommendation_path.exists():
+            recommended = read_json(recommendation_path).get("recommended_primary_model")
+            if recommended:
+                candidates.append(str(recommended))
+        candidates.extend(name for name in FALLBACK_MODEL_NAMES if name not in candidates)
+        for candidate_name in candidates:
+            candidate = MODELS_DIR / f"{candidate_name}.joblib"
+            if candidate.exists():
+                return candidate
+        raise SystemExit(
+            "Nenhum baseline foi encontrado em models/. "
+            "Treine um modelo antes de executar a analise."
+        )
     if not model.endswith(".joblib"):
         model = f"{model}.joblib"
     path = MODELS_DIR / model
@@ -36,7 +53,7 @@ def resolve_model_path(model: str) -> Path:
     return path
 
 
-def load_test_split(data_path: Path, test_size: float, random_state: int):
+def load_evaluation_split(data_path: Path, test_size: float, random_state: int):
     pd = require_package("pandas")
     require_package("sklearn", "scikit-learn")
     from sklearn.model_selection import train_test_split
@@ -48,12 +65,22 @@ def load_test_split(data_path: Path, test_size: float, random_state: int):
     df = df.dropna(subset=["lyrics", "genre"]).copy()
     df["lyrics"] = df["lyrics"].astype(str)
     df["genre"] = df["genre"].astype(str)
+    if "split" in df.columns:
+        splits = df["split"].astype(str).str.lower()
+        if "test" in set(splits):
+            return df[splits == "test"].copy(), "predefined_test_split"
+
     _, test_df = train_test_split(
         df,
         test_size=test_size,
         stratify=df["genre"],
         random_state=random_state,
     )
+    return test_df, "stratified_random_split"
+
+
+def load_test_split(data_path: Path, test_size: float, random_state: int):
+    test_df, _ = load_evaluation_split(data_path, test_size, random_state)
     return test_df
 
 
@@ -167,6 +194,9 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 def save_normalized_matrix(matrix, labels: list[str], output_path: Path, title: str) -> None:
     require_package("matplotlib")
     require_package("numpy")
+    import matplotlib
+
+    matplotlib.use("Agg", force=True)
     import matplotlib.pyplot as plt
     import numpy as np
 
@@ -222,7 +252,7 @@ def analyze_errors(
     joblib = require_package("joblib")
     ensure_project_dirs()
 
-    test_df = load_test_split(data_path, test_size, random_state)
+    test_df, split_strategy = load_evaluation_split(data_path, test_size, random_state)
     model = joblib.load(model_path)
     predictions = list(model.predict(test_df["lyrics"]))
     y_true = list(test_df["genre"])
@@ -252,6 +282,7 @@ def analyze_errors(
         "data_path": str(data_path),
         "test_size": test_size,
         "random_state": random_state,
+        "split_strategy": split_strategy,
         "total_samples": tables["total_samples"],
         "correct_predictions": tables["correct_predictions"],
         "total_errors": tables["total_errors"],

@@ -239,6 +239,9 @@ def evaluate_model(model, data_loader, criterion, device):
 
 def save_training_history(history: list[dict[str, float]], output_path: Path, title: str) -> None:
     require_package("matplotlib")
+    import matplotlib
+
+    matplotlib.use("Agg", force=True)
     import matplotlib.pyplot as plt
 
     epochs = [int(row["epoch"]) for row in history]
