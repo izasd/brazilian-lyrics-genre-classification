@@ -88,7 +88,9 @@ def ensemble_artifact_paths(manifest: dict[str, object]) -> list[Path]:
     ]
 
 
-def ensemble_is_available(path: Path = FINAL_ENSEMBLE_MANIFEST) -> bool:
+def ensemble_is_available(path: Path | None = None) -> bool:
+    # O padrao e lido na chamada, e nao na definicao, para refletir o manifesto configurado.
+    path = FINAL_ENSEMBLE_MANIFEST if path is None else path
     if not path.exists():
         return False
     try:

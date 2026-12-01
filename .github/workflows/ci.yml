@@ -57,6 +57,8 @@ jobs:
           tests.test_compare_volume_experiments
           tests.test_error_analysis
           tests.test_final_comparison
+          tests.test_final_test_error_analysis
+          tests.test_final_test_statistics
           tests.test_investigate_kaggle_pop
           tests.test_predict
           tests.test_prepare_expanded_protocol
