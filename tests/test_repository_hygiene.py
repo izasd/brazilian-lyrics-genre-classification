@@ -16,6 +16,7 @@ class RepositoryHygieneTests(unittest.TestCase):
         forbidden = {
             "docs/plano_acao_finalizacao.md": "private document",
             "docs/ProjetoPesquisa-LyricPulseAI.pdf": "private document",
+            "docs/registro_treinamento_interno.md": "private document",
             "data/external/ufmg/treino_avaliacao.csv": "generated data, model, or result",
             "data/raw/letras.csv": "raw dataset",
             "models/fold_0.joblib": "generated data, model, or result",

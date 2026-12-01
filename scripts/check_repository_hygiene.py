@@ -11,6 +11,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN_EXACT_PATHS = {
     "docs/plano_acao_finalizacao.md",
     "docs/projetopesquisa-lyricpulseai.pdf",
+    "docs/registro_treinamento_interno.md",
 }
 FORBIDDEN_PREFIXES = (
     "data/external/",

@@ -207,6 +207,7 @@ Na fonte UFMG original, a auditoria encontrou 15.575 letras identicas com rotulo
 - O modelo nao recebe audio, ritmo, instrumentacao, epoca, regiao ou contexto do artista.
 - A taxonomia de generos vem do dataset e pode conter rotulos subjetivos ou sobrepostos.
 - A fonte UFMG original contem grande quantidade de duplicatas com rotulos conflitantes.
+- Na fonte UFMG, o genero e atribuido ao artista, e nao a cada musica: letras religiosas predominam nos rotulos rap, rock e MPB, e o rotulo sertanejo do teste e formado principalmente por musica infantil (Execucoes 37, 38 e 41 do registro). As metricas medem a concordancia com esses rotulos, e nao o reconhecimento dos generos musicais que eles nomeiam.
 - Mesmo no protocolo UFMG limpo e agrupado, o BERTimbau completo quase nao reconheceu `samba`.
 - No teste final, o ensemble recomendado ainda teve F1 `0.0811` em `pop` e `0.1412` em `romantico`.
 - O teste final foi usado uma unica vez; seus resultados nao autorizam nova busca de configuracao.
